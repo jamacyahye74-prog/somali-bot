@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Client, Collection, GatewayIntentBits, Events } = require('discord.js');
+const { deployCommands } = require('./deploy-commands');
 require('dotenv').config();
 
 const token = process.env.DISCORD_TOKEN;
@@ -60,4 +61,10 @@ client.on(Events.InteractionCreate, async interaction => {
   }
 });
 
-client.login(token);
+// Register slash commands with Discord before connecting
+deployCommands()
+  .then(() => client.login(token))
+  .catch(error => {
+    console.error('Startup error:', error);
+    process.exit(1);
+  });
