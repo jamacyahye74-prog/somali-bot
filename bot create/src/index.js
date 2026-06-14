@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { Client, Collection, GatewayIntentBits, Events } = require('discord.js');
 const { deployCommands } = require('./deploy-commands');
+const { initDb, addPlayer } = require('./db');
 require('dotenv').config();
 
 const token = process.env.DISCORD_TOKEN;
@@ -10,7 +11,12 @@ if (!token) {
   process.exit(1);
 }
 
-const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+const client = new Client({
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMembers,
+  ],
+});
 client.commands = new Collection();
 
 const commandsPath = path.join(__dirname, 'commands');
@@ -32,6 +38,18 @@ client.once(Events.ClientReady, () => {
     console.log(`   ${index + 1}. /${name}`);
   });
   console.log(`\n💡 Users can type /help to see all commands!\n`);
+});
+
+client.on(Events.GuildMemberAdd, async member => {
+  try {
+    const player = await addPlayer(member);
+    console.log(
+      `📥 Player saved to database: ${player.username}#${player.discriminator} ` +
+      `(ID: ${player.user_id}) joined at ${player.joined_at}`
+    );
+  } catch (error) {
+    console.error(`Failed to save player ${member.user.tag} to database:`, error);
+  }
 });
 
 client.on(Events.InteractionCreate, async interaction => {
@@ -61,8 +79,9 @@ client.on(Events.InteractionCreate, async interaction => {
   }
 });
 
-// Register slash commands with Discord before connecting
-deployCommands()
+// Initialise database, register slash commands, then connect
+initDb()
+  .then(() => deployCommands())
   .then(() => client.login(token))
   .catch(error => {
     console.error('Startup error:', error);
