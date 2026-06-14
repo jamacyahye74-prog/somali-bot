@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { Client, Collection, GatewayIntentBits, Events } = require('discord.js');
 const { deployCommands } = require('./deploy-commands');
+const { initDb } = require('./db');
 require('dotenv').config();
 
 const token = process.env.DISCORD_TOKEN;
@@ -61,8 +62,13 @@ client.on(Events.InteractionCreate, async interaction => {
   }
 });
 
-// Register slash commands with Discord before connecting
-deployCommands()
+// Initialise DB → register slash commands → connect to Discord
+initDb()
+  .catch(error => {
+    // Non-fatal: warn but continue if DB is unavailable (admin commands will fail gracefully)
+    console.warn('⚠️  Database init failed — admin commands will be unavailable:', error.message);
+  })
+  .then(() => deployCommands())
   .then(() => client.login(token))
   .catch(error => {
     console.error('Startup error:', error);

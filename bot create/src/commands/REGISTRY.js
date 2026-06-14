@@ -116,6 +116,57 @@ const commandRegistry = {
       description: 'GTA-style bank robbery',
       usage: '/bank'
     }
+  ],
+  admin: [
+    {
+      name: 'admin stats',
+      category: 'Admin',
+      emoji: '📊',
+      description: "View a player's full database stats",
+      usage: '/admin stats @user'
+    },
+    {
+      name: 'admin allplayers',
+      category: 'Admin',
+      emoji: '👥',
+      description: 'List all players sorted by coins',
+      usage: '/admin allplayers [limit]'
+    },
+    {
+      name: 'admin leaderboard',
+      category: 'Admin',
+      emoji: '🏆',
+      description: 'Top 10 players by coins',
+      usage: '/admin leaderboard'
+    },
+    {
+      name: 'admin addcoins',
+      category: 'Admin',
+      emoji: '➕',
+      description: 'Add coins to a player',
+      usage: '/admin addcoins @user 100'
+    },
+    {
+      name: 'admin removecoins',
+      category: 'Admin',
+      emoji: '➖',
+      description: 'Remove coins from a player',
+      usage: '/admin removecoins @user 50'
+    },
+    {
+      name: 'admin setcoins',
+      category: 'Admin',
+      emoji: '🔧',
+      description: "Set a player's coins to an exact amount",
+      usage: '/admin setcoins @user 500'
+    },
+    {
+      name: 'admin resetstats',
+      category: 'Admin',
+      emoji: '🔄',
+      description: "Reset a player's coins, XP, and level to defaults",
+      usage: '/admin resetstats @user'
+    }
   ]
 };
 
