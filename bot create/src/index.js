@@ -10,6 +10,10 @@ if (!token) {
   process.exit(1);
 }
 
+if (!process.env.GUILD_ID) {
+  console.info('ℹ️  GUILD_ID is not set — slash commands will be registered globally across all servers.');
+}
+
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 client.commands = new Collection();
 
