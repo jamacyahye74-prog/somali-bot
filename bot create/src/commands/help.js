@@ -73,13 +73,25 @@ module.exports = {
       .setTitle('ℹ️ Macluumaad Kale')
       .addFields(
         { name: '📊 Leaderboard', value: 'Wax walba qor XP ku tirtira', inline: false },
-        { name: '💾 Data', value: 'Kuwa oo dhami in-memory ah - Data la lumay marka bot lagu dib dhiso', inline: false },
+        { name: '💾 Data', value: 'Player data waxaa lagu kaydiyaa PostgreSQL database', inline: false },
         { name: '🌐 Lisan', value: 'Bot-ku isticmaala Somali iyo English', inline: false },
-        { name: '⚡ Pro Tips', value: '• `/quiz` marka hore si XP u heshay\n• `/daily` maalin kasta si coins u heshay\n• `/rpg hunt` oo items ku ururi\n• `/fish` si qalabka weyn u heshay', inline: false }
+        { name: '⚡ Pro Tips', value: '• `/quiz` marka hore si XP u heshay\n• `/economy daily` maalin kasta si coins u heshay\n• `/rpg hunt` oo items ku ururi\n• `/fish` si qalabka weyn u heshay', inline: false }
       );
 
-    const embeds = [priorityEmbed, quizEmbed, rpgEmbed, economyEmbed, gamesEmbed, infoEmbed];
+    // Admin commands (shown last — admins only)
+    const adminEmbed = new EmbedBuilder()
+      .setColor(0xE74C3C)
+      .setTitle('🔐 Admin Commands (Admins Only)')
+      .setDescription('These commands require the **Administrator** permission or bot owner status.')
+      .addFields(
+        registry.admin.map(cmd => ({
+          name: `${cmd.emoji} ${cmd.name}`,
+          value: `${cmd.description}\n\`${cmd.usage}\``,
+          inline: false
+        }))
+      );
+
+    const embeds = [priorityEmbed, quizEmbed, rpgEmbed, economyEmbed, gamesEmbed, infoEmbed, adminEmbed];
     await interaction.reply({ embeds: embeds });
   }
 };
-
