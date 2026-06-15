@@ -6,12 +6,12 @@ require('dotenv').config();
 async function deployCommands() {
   const token = process.env.DISCORD_TOKEN;
   const clientId = process.env.CLIENT_ID;
-  const guildId = process.env.GUILD_ID;
 
-  if (!token || !clientId || !guildId) {
-    const missing = ['DISCORD_TOKEN', 'CLIENT_ID', 'GUILD_ID'].filter(k => !process.env[k]);
+  if (!token || !clientId) {
+    const missing = ['DISCORD_TOKEN', 'CLIENT_ID'].filter(k => !process.env[k]);
     console.warn(`⚠️  Skipping command registration — missing env var(s): ${missing.join(', ')}`);
-    console.warn('   Set CLIENT_ID and GUILD_ID to enable automatic slash command registration.');
+    console.warn('   Set DISCORD_TOKEN and CLIENT_ID to enable automatic slash command registration.');
+    console.warn('   Note: GUILD_ID is optional — commands will be registered globally if not set.');
     return;
   }
 
@@ -27,7 +27,7 @@ async function deployCommands() {
   const rest = new REST({ version: '10' }).setToken(token);
 
   console.log(`🔄 Registering ${commands.length} slash command(s) with Discord...`);
-  await rest.put(Routes.applicationGuildCommands(clientId, guildId), { body: commands });
+  await rest.put(Routes.applicationCommands(clientId), { body: commands });
   console.log('✅ Slash commands registered successfully.');
 }
 
